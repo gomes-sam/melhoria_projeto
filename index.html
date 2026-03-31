@@ -15,10 +15,11 @@
     <h2>Pesquisa Github - Perfil</h2>
     <p>Busque o perfil do github de forma prática!</p>
   </header>
-  <main class="conteudo-principal">
-    <section>
-      <div>
-        <div>
+  <main class="conteudo-principal flex">
+    <section class="sessao-pesquisa">
+      <div class="container-pesquisa flex">
+        <div class="container-input flex">
+          <i class="fa-solid fa-magnifying-glass"></i>
           <input type="text" name="input-usuario" id="input-usuario" placeholder="Digite o nome do usuário">
         </div>
         <button id="pesquisar-btn">Pesquisar</button>
@@ -26,42 +27,42 @@
     </section>
     <section>
       <div class="resultado">
-        <div>
-          <picture>
-            <img src="" alt="">
+        <div class="container-resultado flex">
+          <picture class="container-avatar">
+            <img src="https://png.pngtree.com/png-clipart/20240709/original/pngtree-casual-man-flat-design-avatar-profile-picture-vector-png-image_15526568.png" alt="" id="avatar">
           </picture>
 
           <div>
-            <h3>João</h3>
-            <p>joaozinho123</p>
+            <h3 id="nome">João</h3>
+            <p id="usuario">joaozinho123</p>
           </div>
 
           <div>
-            <p>Biografia do usuário</p>
+            <p id="biografia">Biografia do usuário</p>
           </div>
 
           <div>
             <div>
-              <h2>50</h2>
+              <h2 id="qtdeRepositorios">50</h2>
               <p>Repositórios</p>
             </div>
             <div>
-              <h2>50</h2>
+              <h2 id="qtdeSeguidores">50</h2>
               <p>Seguidores</p>
             </div>
             <div>
-              <h2>50</h2>
+              <h2 id="qtdeSeguindo">50</h2>
               <p>Seguindo</p>
             </div>
           </div>
 
-          <a href="#">Ver blog</a>
+          <a href="#" id="blog">Ver blog</a>
         </div>
       </div>
-      <div class="carregando">
+      <div class="carregando oculto">
         <p>Carregando...</p>
       </div>
-      <div class="erro"></div>
+      <div class="erro oculto"></div>
     </section>
   </main>
 
