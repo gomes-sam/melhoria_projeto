@@ -92,3 +92,36 @@ i {
   flex-direction: column;
   width: 100%;
 }
+
+.container-status {
+  gap: 2rem;
+  margin-top: 1rem;
+}
+
+#blog {
+  margin-top: 2rem;
+  padding: .5rem 1rem;
+  background-color: #1a6fe6;
+  color: #fff;
+  font-weight: bold;
+  border-radius: 8px;
+  text-decoration: none;
+  transition: all .3s ease-in-out;
+  border: 2px solid #000;
+}
+
+#blog:hover {
+  transform: scale(1.03);
+  color: #000;
+  background-color: transparent;
+}
+
+.container-biografia {
+  margin-top: 1rem;
+}
+
+#usuario {
+  color: #1a6fe6;
+  text-decoration: none;
+  font-weight: bold;
+}
