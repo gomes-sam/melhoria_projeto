@@ -5,65 +5,77 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>GitHub Pesquisa</title>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
-
-  <link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100..900;1,100..900&display=swap&quot; rel="stylesheet">
-
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style/style.css">
 </head>
 <body>
+
   <header class="cabecalho">
     <h2>Pesquisa Github - Perfil</h2>
     <p>Busque o perfil do github de forma prática!</p>
   </header>
+
   <main class="conteudo-principal flex">
-    <section class="sessao-pesquisa">
-      <div class="container-pesquisa flex">
-        <div class="container-input flex">
-          <i class="fa-solid fa-magnifying-glass"></i>
-          <input type="text" name="input-usuario" id="input-usuario" placeholder="Digite o nome do usuário">
+   
+    <div class="container-pesquisa flex">
+      <div class="container-input flex">
+        <i class="fa-solid fa-magnifying-glass"></i>
+        <input type="text" id="input-usuario" placeholder="Digite o nome do usuário">
+      </div>
+      <button id="pesquisar-btn">Pesquisar</button>
+    </div>
+
+    <div id="carregando" class="carregando oculto">
+      <div class="spinner"></div>
+      <p>Carregando...</p>
+    </div>
+
+    <div id="erro" class="erro oculto">
+      <i class="fa-solid fa-circle-exclamation"></i>
+      <p id="erro-texto"></p>
+    </div>
+
+    <div id="container-resultado" class="resultado oculto">
+      <div class="container-resultado flex">
+
+        <img src="" id="avatar" alt="avatar">
+
+        <div>
+          <h3 id="nome"></h3>
+          <a href="#" id="usuario" target="_blank"></a>
         </div>
-        <button id="pesquisar-btn">Pesquisar</button>
-      </div>
-    </section>
-    <section>
-      <div id="container-resultado" class="resultado oculto">
-        <div class="container-resultado flex">
-          <picture class="container-avatar">
-            <img src="" alt="" id="avatar">
-          </picture>
 
-          <div>
-            <h3 id="nome"></h3>
-            <a href="#"  id="usuario"></a>
-          </div>
+        <p id="biografia" class="container-biografia"></p>
 
-          <div class="container-biografia">
-            <p id="biografia"></p>
-          </div>
-
-          <div class="container-status flex">
-            <div>
-              <h2 id="qtdeRepositorios"></h2>
-              <p>Repositórios</p>
-            </div>
-            <div>
-              <h2 id="qtdeSeguidores"></h2>
-              <p>Seguidores</p>
-            </div>
-            <div>
-              <h2 id="qtdeSeguindo"></h2>
-              <p>Seguindo</p>
-            </div>
-          </div>
-
-          <a href="#" id="blog">Ver blog</a>
+        <div class="container-status flex">
+          <div><h2 id="qtdeRepositorios"></h2><p>Repositórios</p></div>
+          <div><h2 id="qtdeSeguidores"></h2><p>Seguidores</p></div>
+          <div><h2 id="qtdeSeguindo"></h2><p>Seguindo</p></div>
         </div>
+
+        <a href="#" id="blog" class="oculto">Ver blog</a>
+
       </div>
-      <div id="carregando" class="carregando oculto">
-        <p>Carregando...</p>
+    </div>
+
+    <div id="container-repos" class="resultado oculto">
+      <h3 class="secao-titulo"><i class="fa-solid fa-book"></i> Repositórios</h3>
+      <div id="lista-repos"></div>
+    </div>
+
+    <div id="container-conexoes" class="resultado oculto">
+      <div class="abas flex">
+        <button class="aba ativa" id="aba-seguidores">Seguidores</button>
+        <button class="aba"       id="aba-seguindo">Seguindo</button>
       </div>
-      <div id="erro" class="erro oculto"></div>
-    </section>
+      <div id="lista-conexoes" class="lista-conexoes flex"></div>
+    </div>
+
+    <div id="container-linguagens" class="resultado oculto">
+      <h3 class="secao-titulo"><i class="fa-solid fa-code"></i> Linguagens</h3>
+      <div id="lista-linguagens"></div>
+    </div>
+
   </main>
 
   <script src="js/script.js"></script>
